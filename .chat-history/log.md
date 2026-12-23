@@ -3,3 +3,8 @@
 - user_prompt: "per these insturctions set up claude md file and repo names fde-fullstack in my personal git [email omitted] : [pasted FDE Challenge AI/ML & Data brief, FSL V2.0.0: Ridgeline Quote Desk]"
 - assistant_response_summary: "Setup only, no pipeline code. Wrote CLAUDE.md (logging rules, constraints, deliverable formats), .env.example, .gitignore, README.md headings; copied data pack and check_submission.py; initialized git and created zavera/fde-fullstack."
 - files_affected: "CLAUDE.md, .env.example, .gitignore, README.md, .chat-history/log.md, check_submission.py, ai_logging_prompt.txt, products.csv, cross_reference.csv, customers.csv, rfqs/, answer_key/"
+---
+- timestamp: "2026-12-23T20:40:38Z"
+- user_prompt: "be sure to reference my unzipped folder in Desktop. Confirm."
+- assistant_response_summary: "Verified repo data files are identical to ~/Desktop/ridgeline-quote-desk-data-pack; added a 'Source data' section to CLAUDE.md referencing that folder; committed and pushed."
+- files_affected: "CLAUDE.md, .chat-history/log.md"

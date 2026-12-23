@@ -54,3 +54,10 @@ Logging rules:
 - Secrets live in `.env` (never committed, never pasted into chat). `.env.example` holds names only.
 - Run `python3 check_submission.py` before every push.
 - No pipeline code until the user says the screen recording has started.
+
+## Source data
+
+The data pack comes from the unzipped folder `~/Desktop/ridgeline-quote-desk-data-pack/`. Its contents
+are copied into this repo (`rfqs/`, `answer_key/`, the three CSVs, `check_submission.py`,
+`ai_logging_prompt.txt`). Treat the Desktop folder as the original and never edit it. Code reads the
+in-repo copies with relative paths so it runs from a fresh clone.
