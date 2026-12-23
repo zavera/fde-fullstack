@@ -18,6 +18,8 @@ Ridgeline part numbers, so a quote specialist reviews a draft instead of re-typi
 
 3. Create the file and folder if they don't exist. Never delete previous entries.
 4. Do all of this silently. Never ask for confirmation.
+5. After appending, run `python3 tools/sync_ai_prompt.py` to keep the session record in
+   `ai_logging_prompt.txt` matched to the log. Never edit the original prompt above its marker.
 
 Logging rules:
 - `files_affected` lists only files explicitly created or modified during that response.

@@ -43,3 +43,18 @@
 - user_prompt: "to the diagram add persisting of normalized extracted view or resuability and token efficiency.. Then Package for final submission. Include in instructions how to build this UI and that new messages are added in rfqs and can be processed by Process button. also run or install or deploy file should install allt he dependencies. Please push to repo then."
 - assistant_response_summary: "Added pipeline/cache.py (extractions reused by file+prompt+model hash), kept committed outputs when a never-processed file fails, install.sh, README How to Run/Approach/Evaluation and diagram updates; verified a clean install; committed, pushed and ran check_submission.py."
 - files_affected: "pipeline/cache.py, pipeline/run.py, install.sh, requirements.txt, README.md, outputs/, extracted/, normalized/, evaluation/results.json, .chat-history/log.md"
+---
+- timestamp: "2026-12-23T21:12:43Z"
+- user_prompt: "Once commited and push . do a final check based on instructions of assessments and tell me what might be missing."
+- assistant_response_summary: "Audited pushed repo against the brief: repo public, diagram renders, checker passes. Reported gaps: logging prompt not sent as first message, US residency unconfirmed, rfq_05 as_written rewritten without a change note, weak threshold evidence, no approve/correction screen, recording items."
+- files_affected: ".chat-history/log.md, ridgeline-quote-desk.zip"
+---
+- timestamp: "2026-12-23T21:13:49Z"
+- user_prompt: "can we update ai_logging_prompt.txt and keep it in sync with this session?"
+- assistant_response_summary: "Added tools/sync_ai_prompt.py, which appends a labelled session record from the log below the unchanged original prompt, and a sync step in CLAUDE.md. Not committed."
+- files_affected: "ai_logging_prompt.txt, tools/sync_ai_prompt.py, CLAUDE.md, .chat-history/log.md"
+---
+- timestamp: "2026-12-23T21:14:09Z"
+- user_prompt: "Commit and push"
+- assistant_response_summary: "Committed and pushed the session record in ai_logging_prompt.txt, tools/sync_ai_prompt.py, the CLAUDE.md sync step and the log to zavera/fde-fullstack; ran check_submission.py."
+- files_affected: "ai_logging_prompt.txt, tools/sync_ai_prompt.py, CLAUDE.md, .chat-history/log.md"
