@@ -1,0 +1,8 @@
+.env
+.env.*
+!.env.example
+.venv/
+__pycache__/
+.DS_Store
+ridgeline-quote-desk.zip
+check_report.json
