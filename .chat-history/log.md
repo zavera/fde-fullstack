@@ -8,3 +8,38 @@
 - user_prompt: "be sure to reference my unzipped folder in Desktop. Confirm."
 - assistant_response_summary: "Verified repo data files are identical to ~/Desktop/ridgeline-quote-desk-data-pack; added a 'Source data' section to CLAUDE.md referencing that folder; committed and pushed."
 - files_affected: "CLAUDE.md, .chat-history/log.md"
+---
+- timestamp: "2026-12-23T20:45:00Z"
+- user_prompt: "lets spin up basic app UI that has dropdown linking to rfqs . and tabulated result view to which I will flag urgent non urgent messages based on priority queue impl ( to be coded later). The view should have output and view of original message for the rfq experts to review."
+- assistant_response_summary: "Built stdlib review UI: app/server.py (/api/rfqs, /api/rfqs/<id>, /source/<id>, POST priority; xlsx_sheets preview; bound to 127.0.0.1), app/index.html (RFQ dropdown, original message beside draft table, urgent/non-urgent flags, urgent sorted first), app/priority.py suggest_priority() stub. Verified all six RFQs load; not committed."
+- files_affected: "app/server.py, app/index.html, app/priority.py, .claude/launch.json, .gitignore, README.md, .chat-history/log.md"
+---
+- timestamp: "2026-12-23T20:48:02Z"
+- user_prompt: "for extratcion piepline . be sure to use inbuilt py libraries to parse non image files. For image files use standaard resolution of 400 dpi and pass image for ocr to produce a normalized view. Then this normalized view will be ingested by LLM endpoint to produce key details needed to do the matching ."
+- assistant_response_summary: "Added pipeline/: normalize() with stdlib email/xlsx/PDF parsing, ocr_image() (400 DPI, Tesseract, Claude vision fallback below confidence 80), extract() via anthropic SDK (claude-opus-5-6, structured output, inference_geo=us), validate() grounding checks, run.py CLI. Normalization verified; LLM calls not yet run (no API key)."
+- files_affected: "pipeline/__init__.py, pipeline/parsers.py, pipeline/ocr.py, pipeline/llm.py, pipeline/run.py, app/server.py, requirements.txt, .env.example, README.md, normalized/, extracted/, .chat-history/log.md"
+---
+- timestamp: "2026-12-23T20:50:28Z"
+- user_prompt: "FFor Ui. original message and output should be in collapsible accordions . Dropdown should only source entire folder . Just add a table view below - I will fill details later. Also hthere is groq_fde key for LLM endpoint on my Desktop to use."
+- assistant_response_summary: "Switched pipeline/llm.py to Groq via urllib (openai/gpt-oss-120b extraction, qwen/qwen3.8-27b vision), key loaded into gitignored .env (***). Extraction ran on all six RFQs. UI: <details> accordions, dropdown lists all files in rfqs/, placeholder Details table, shows extracted/ until outputs/ exists."
+- files_affected: "pipeline/llm.py, pipeline/run.py, pipeline/ocr.py, app/server.py, app/index.html, .env, .env.example, requirements.txt, README.md, normalized/, extracted/, .chat-history/log.md"
+---
+- timestamp: "2026-12-23T21:02:26Z"
+- user_prompt: "write prompt in pseudocode and rules for extracting receipents (based on pattern you see in rfq folder) , product names . if the product name is wildcard and producing multiple matches in cross_reference.csv then limit the results to 5 . Rules - if customer is contract use stubbed discount value (use 2% - configurable ) for now . if customer is standard or otherwise just use list price as it is . Default is one unit price if quantity is not mentioned otherwise use the quantity. Do not guess prices. if request message produces zero matches report aas it is. the UI RFQ should source the folder (one name) and have process button but process in the backend should only process new messages not processed before. The result view details should be moved up where processed messages can be seen and clicked for details. use priority queue in this form 1. urgent or urgent type messages 2. due dates 3. contract customers 4. arrival date."
+- assistant_response_summary: "Added prompts/extraction.md and docs/rules.md; pipeline/matching.py (cross-reference then description, max 5 candidates), pricing.py (CONTRACT_DISCOUNT=0.02), run.py process_new() by content hash; app/priority.py heapq queue; POST /api/process, GET /api/messages; new UI. Tuned matching and prompt after comparing with answer keys."
+- files_affected: "prompts/extraction.md, docs/rules.md, pipeline/matching.py, pipeline/pricing.py, pipeline/run.py, pipeline/llm.py, pipeline/parsers.py, app/priority.py, app/server.py, app/index.html, README.md, .env.example, outputs/, extracted/, normalized/, .chat-history/log.md"
+---
+- timestamp: "2026-12-23T21:04:11Z"
+- user_prompt: "can you also stub that before preparing output do a stubbed backend query to check if the customer already exists in ridgeline if so we want to apply stubbed discount to them or get the right product if they are asking for something \"like before\" or \"like usual\" to refine our matched results. Then can you run evaluation and cross check with answer key."
+- assistant_response_summary: "Added pipeline/customer_backend.py (lookup_customer, from_history; invented history in stubs/order_history.json, shown as suggestion only) and evaluation/evaluate.py. Ran all six RFQs; evaluation on 19 key lines: extraction 1.0, precision 1.0, recall 1.0 (tuned on these keys), threshold 0.8."
+- files_affected: "pipeline/customer_backend.py, pipeline/run.py, stubs/order_history.json, evaluation/evaluate.py, evaluation/results.json, app/index.html, outputs/, extracted/, README.md, .chat-history/log.md"
+---
+- timestamp: "2026-12-23T21:10:09Z"
+- user_prompt: "for production. lets do a diagram. add the current flow to it. add stubbed discounts and stubbed values in configs so it can be easily changed. For messages unable to process. we collect them in dead letter queue. and trigger alert when. the number of undeliverables become > 10 . Add tothe diagram a possible write feedback loop for advisors to alert them of old  than 2 year last verified date in cross_references.csv i.e if the data they are seeing is last verified more than 2 years ago. and a write feedback loop incase they want to send a follow up quyestion asking customers of some detail."
+- assistant_response_summary: "Added config.json/pipeline/config.py, pipeline/dead_letter.py (alert above 10, tested), stale cross-reference note in match(), dead-letter panel in UI, and README Production section with Mermaid diagram; write-back loops marked planned."
+- files_affected: "config.json, pipeline/config.py, pipeline/dead_letter.py, pipeline/matching.py, pipeline/run.py, pipeline/pricing.py, pipeline/customer_backend.py, pipeline/ocr.py, evaluation/evaluate.py, evaluation/results.json, app/server.py, app/index.html, README.md, docs/rules.md, .env.example, outputs/, .chat-history/log.md"
+---
+- timestamp: "2026-12-23T21:11:34Z"
+- user_prompt: "to the diagram add persisting of normalized extracted view or resuability and token efficiency.. Then Package for final submission. Include in instructions how to build this UI and that new messages are added in rfqs and can be processed by Process button. also run or install or deploy file should install allt he dependencies. Please push to repo then."
+- assistant_response_summary: "Added pipeline/cache.py (extractions reused by file+prompt+model hash), kept committed outputs when a never-processed file fails, install.sh, README How to Run/Approach/Evaluation and diagram updates; verified a clean install; committed, pushed and ran check_submission.py."
+- files_affected: "pipeline/cache.py, pipeline/run.py, install.sh, requirements.txt, README.md, outputs/, extracted/, normalized/, evaluation/results.json, .chat-history/log.md"

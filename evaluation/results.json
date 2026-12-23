@@ -1,0 +1,56 @@
+{
+  "threshold": 0.8,
+  "extraction_accuracy": 1.0,
+  "match_precision": 1.0,
+  "match_recall": 1.0,
+  "additional_metrics": {
+    "key_lines": 19,
+    "customer_id_accuracy": 1.0,
+    "must_flag_lines_sent_to_review": 1.0,
+    "threshold_sweep": [
+      {
+        "threshold": 0.5,
+        "auto_cleared": 14,
+        "auto_cleared_wrong": 0,
+        "sent_to_review": 5
+      },
+      {
+        "threshold": 0.6,
+        "auto_cleared": 14,
+        "auto_cleared_wrong": 0,
+        "sent_to_review": 5
+      },
+      {
+        "threshold": 0.7,
+        "auto_cleared": 14,
+        "auto_cleared_wrong": 0,
+        "sent_to_review": 5
+      },
+      {
+        "threshold": 0.75,
+        "auto_cleared": 14,
+        "auto_cleared_wrong": 0,
+        "sent_to_review": 5
+      },
+      {
+        "threshold": 0.8,
+        "auto_cleared": 13,
+        "auto_cleared_wrong": 0,
+        "sent_to_review": 6
+      },
+      {
+        "threshold": 0.9,
+        "auto_cleared": 13,
+        "auto_cleared_wrong": 0,
+        "sent_to_review": 6
+      },
+      {
+        "threshold": 0.96,
+        "auto_cleared": 10,
+        "auto_cleared_wrong": 0,
+        "sent_to_review": 9
+      }
+    ],
+    "caveat": "Prompt and matching rules were tuned after comparing with these same three keys, so these figures are optimistic and not a held-out measure."
+  }
+}

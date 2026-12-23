@@ -1,0 +1,59 @@
+{
+  "customer_name": "Lakeshore Foods",
+  "contact_name": "Nina Patel",
+  "contact_email": "npatel@lakeshorefoods.example",
+  "contact_phone": null,
+  "ship_to": null,
+  "due_date_as_written": null,
+  "lines": [
+    {
+      "as_written": "5 HP TEFC motor, 1800 rpm, 3 phase - qty 2",
+      "product_name": "motor",
+      "description": "5 HP TEFC motor, 1800 rpm, 3 phase",
+      "attributes": [
+        "5 HP",
+        "TEFC",
+        "1800 rpm",
+        "3 phase"
+      ],
+      "quantity": 2,
+      "unit": "EA",
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": null,
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": "2\" flange gaskets 150# - qty 40",
+      "product_name": "gasket",
+      "description": "2\" flange gaskets 150#",
+      "attributes": [
+        "2\" flange",
+        "150#"
+      ],
+      "quantity": 40,
+      "unit": "EA",
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": null,
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": "food grade grease cartridges - 3 cases",
+      "product_name": "grease cartridge",
+      "description": "food grade grease cartridges",
+      "attributes": [
+        "food grade"
+      ],
+      "quantity": 3,
+      "unit": "CS",
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": null,
+      "flags": [],
+      "note": null
+    }
+  ],
+  "non_item_rows": [
+    "Please quote per Rick's changes below. Thanks - Nina"
+  ]
+}

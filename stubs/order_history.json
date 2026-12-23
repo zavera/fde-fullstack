@@ -1,0 +1,5 @@
+{
+  "_note": "STUB DATA, invented for the demo. Production reads order history from the ERP.",
+  "C1003": [{"part_number": "RL195561", "last_ordered": "2026-08-14", "quantity": 2, "unit": "CS"}],
+  "C1004": [{"part_number": "RL188259", "last_ordered": "2026-09-02", "quantity": 12, "unit": "EA"}]
+}

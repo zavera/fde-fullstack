@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ridgeline Quote Desk</title>
+<style>
+  body { margin: 0; font: 14px/1.4 system-ui, sans-serif; color: #1d2733; background: #f4f6f8; }
+  header { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 20px; background: #fff; border-bottom: 1px solid #d8dee4; }
+  h1 { font-size: 17px; margin: 0 auto 0 0; }
+  h2 { font-size: 14px; margin: 0 0 10px; }
+  select, button { font: inherit; padding: 5px 10px; border: 1px solid #b8c2cc; border-radius: 6px; background: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; cursor: default; }
+  button.primary { background: #1f5fbf; border-color: #1f5fbf; color: #fff; }
+  button[aria-pressed="true"].urgent { background: #b42318; border-color: #b42318; color: #fff; }
+  button[aria-pressed="true"].non_urgent { background: #1d6f42; border-color: #1d6f42; color: #fff; }
+  main { display: flex; flex-direction: column; gap: 16px; padding: 16px 20px; }
+  section, details { background: #fff; border: 1px solid #d8dee4; border-radius: 8px; padding: 14px; overflow: auto; }
+  summary { font-weight: 600; cursor: pointer; }
+  details > .body { margin-top: 10px; }
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; }
+  iframe { width: 100%; height: 60vh; border: 0; }
+  img { max-width: 100%; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid #e4e9ee; }
+  th { font-size: 12px; color: #5b6775; }
+  #messages tbody tr { cursor: pointer; }
+  #messages tbody tr:hover td { background: #eef3fb; }
+  #messages tbody tr.selected td { background: #dce8fa; }
+  tr.review td { background: #fff4d6; }
+  .tag { color: #b42318; font-weight: 600; }
+  .muted { color: #5b6775; }
+  .error { color: #b42318; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ridgeline Quote Desk</h1>
+  <label>RFQ folder <select id="folder"></select></label>
+  <button id="process" class="primary">Process</button>
+  <span id="status" class="muted" role="status"></span>
+</header>
+<main>
+  <p id="alert" class="error" role="alert" hidden></p>
+  <section id="dead" hidden></section>
+  <section>
+    <h2>Processed messages (priority: urgent, due date, contract customer, arrival)</h2>
+    <div id="messages"></div>
+  </section>
+  <div id="review" hidden>
+    <button class="urgent" data-p="urgent">Urgent</button>
+    <button class="non_urgent" data-p="non_urgent">Non-urgent</button>
+    <span id="selected" class="muted"></span>
+  </div>
+  <details open hidden><summary>Original message</summary><div id="source" class="body"></div></details>
+  <details open hidden><summary>Output</summary><div id="output" class="body"></div></details>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const buttons = [...document.querySelectorAll("button[data-p]")];
+let messages = [], selected = null;
+
+// RFQ text is untrusted: only ever set it through textContent.
+function el(tag, text, cls) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (cls) node.className = cls;
+  return node;
+}
+
+function table(rows, headers) {
+  const t = el("table");
+  if (headers) {
+    const tr = t.createTHead().insertRow();
+    headers.forEach(h => tr.append(el("th", h)));
+  }
+  const body = t.createTBody();
+  rows.forEach(cells => {
+    const tr = body.insertRow();
+    cells.forEach(c => tr.append(el("td", c)));
+    // A lone cell is a title row in a spreadsheet: let it span the whole table.
+    if (cells.length === 1) tr.cells[0].colSpan = Math.max(...rows.map(r => r.length));
+  });
+  return t;
+}
+
+async function getJSON(url, options) {
+  const res = await fetch(url, options);
+  if (!res.ok) throw new Error(url + " returned " + res.status);
+  return res.json();
+}
+
+const post = (url, body) => getJSON(url, {
+  method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}),
+});
+const money = n => typeof n === "number" ? "$" + n.toFixed(2) : "";
+
+function renderMessages() {
+  if (!messages.length) return $("messages").replaceChildren(el("p", "Nothing processed yet. Press Process.", "muted"));
+  const t = table(messages.map((m, i) => [
+    i + 1, m.urgent ? "URGENT" : "", m.file, m.customer ?? "unknown", m.tier ?? "unknown",
+    m.due_date ?? m.due_date_as_written ?? "",
+    m.arrival_date + (m.arrival_source === "file time" ? " (file time)" : ""),
+    `${m.matched}/${m.lines}`, m.review, money(m.total), money(m.provisional_total),
+  ]), ["#", "Priority", "Message", "Customer", "Tier", "Due", "Arrived", "Matched", "To review", "Cleared total", "Provisional"]);
+  messages.forEach((m, i) => {
+    const tr = t.tBodies[0].rows[i];
+    tr.tabIndex = 0;
+    if (m.urgent) tr.cells[1].className = "tag";
+    if (m.rfq_id === selected) tr.className = "selected";
+    tr.addEventListener("click", () => show(m.rfq_id));
+    tr.addEventListener("keydown", e => { if (e.key === "Enter") show(m.rfq_id); });
+  });
+  $("messages").replaceChildren(t);
+  const current = messages.find(m => m.rfq_id === selected);
+  buttons.forEach(b => b.setAttribute("aria-pressed", current?.manual_priority === b.dataset.p));
+}
+
+async function refresh() {
+  const data = await getJSON("/api/messages");
+  messages = data.messages;
+  $("folder").replaceChildren(new Option(data.folder + "/"));
+  $("status").textContent = data.pending.length ? `${data.pending.length} new message(s) to process` : "No new messages";
+  renderMessages();
+  $("alert").hidden = !data.alert;
+  $("alert").textContent = data.alert || "";
+  const dead = Object.entries(data.dead_letter);
+  $("dead").hidden = !dead.length;
+  $("dead").replaceChildren(el("h2", `Dead letter queue (${dead.length})`),
+    table(dead.map(([file, d]) => [file, d.attempts, d.last_failed, d.reason]), ["Message", "Attempts", "Last failed", "Reason"]));
+}
+
+async function renderSource(id, data) {
+  const url = "/source/" + encodeURIComponent(id);
+  if (data.sheets) return data.sheets.map(rows => table(rows));
+  if (data.file.endsWith(".png")) {
+    const img = el("img");
+    img.src = url;
+    img.alt = data.file;
+    return [img];
+  }
+  if (data.file.endsWith(".txt")) return [el("pre", await (await fetch(url)).text())];
+  const link = el("a", "Open " + data.file);
+  link.href = url;
+  link.target = "_blank";
+  if (!data.file.endsWith(".pdf")) return [link];
+  const frame = el("iframe");
+  frame.src = url;
+  frame.title = data.file;
+  return [link, frame];
+}
+
+function renderOutput(data) {
+  const out = [];
+  if (data.error) out.push(el("p", data.error, "error"));
+  const d = data.draft, q = data.quote;
+  if (!d || !q) return out.concat(el("p", "No output yet.", "muted"));
+  const contact = Object.values(q.contact || {}).filter(Boolean).join(", ");
+  out.push(el("p", `Customer: ${d.customer_name ?? "unknown"} (${q.customer_exists ? "existing customer " + d.customer_id : "not found in Ridgeline"}, ${q.tier ?? "tier unknown: list price"}).`));
+  if (contact || q.ship_to) out.push(el("p", [contact && "Contact: " + contact, q.ship_to && "Ship to: " + q.ship_to].filter(Boolean).join(". ")));
+  if (!q.matched) out.push(el("p", "No matches found. Lines are reported as written.", "error"));
+  const t = table(d.lines.map((l, i) => {
+    const { price, candidates, history = [] } = q.lines[i];
+    const past = history.map(h => `Past order (stub): ${h.part_number}, ${h.quantity} ${h.unit} on ${h.last_ordered}. Confirm with customer.`);
+    return [
+      l.line, l.as_written, l.quantity ?? "?", l.unit ?? "?",
+      l.ridgeline_part_number ?? (candidates.length ? "choose: " + candidates.map(c => `${c.part_number} ${c.description}`).join(" | ") : "no match"),
+      l.match_method ?? "", l.confidence.toFixed(2),
+      price ? `${money(price.unit_price)} / ${price.price_unit}${price.discount ? ` (list ${money(price.list_price)})` : ""}` : "",
+      price ? money(price.total) : "",
+      l.needs_review ? "REVIEW" : "ok",
+      [...l.flags, l.note, ...past].filter(Boolean).join("; "),
+    ];
+  }), ["#", "As written", "Qty", "Unit", "Part number", "Method", "Conf.", "Unit price", "Line total", "Status", "Flags / note"]);
+  d.lines.forEach((l, i) => { if (l.needs_review) t.tBodies[0].rows[i].className = "review"; });
+  out.push(t);
+  out.push(el("p", `Cleared total ${money(q.total)}. Provisional (lines in review) ${money(q.provisional_total)}. A line with no quantity is priced as 1 unit. Nothing is sent to the customer.`, "muted"));
+  if (d.non_item_rows.length) out.push(el("p", "Other notes: " + d.non_item_rows.join(" | "), "muted"));
+  return out;
+}
+
+async function show(id) {
+  selected = id;
+  renderMessages();
+  $("review").hidden = false;
+  document.querySelectorAll("details").forEach(d => d.hidden = false);
+  try {
+    const data = await getJSON("/api/rfqs/" + encodeURIComponent(id));
+    const source = await renderSource(id, data);
+    if (selected !== id) return;  // the reviewer has already moved on
+    $("selected").textContent = data.file;
+    $("source").replaceChildren(...source);
+    $("output").replaceChildren(...renderOutput(data));
+  } catch (err) {
+    $("source").replaceChildren();
+    $("output").replaceChildren(el("p", err.message, "error"));
+  }
+}
+
+$("process").addEventListener("click", async () => {
+  $("process").disabled = true;
+  $("status").textContent = "Processing new messages...";
+  try {
+    const report = await post("/api/process");
+    await refresh();
+    const failed = Object.keys(report.failed);
+    $("status").textContent = `Processed ${report.processed.length} message(s).` + (failed.length ? ` Failed: ${failed.join(", ")}` : "");
+    if (selected) show(selected);
+  } catch (err) {
+    $("status").textContent = "Processing failed: " + err.message;
+  }
+  $("process").disabled = false;
+});
+
+buttons.forEach(b => b.addEventListener("click", async () => {
+  const current = messages.find(m => m.rfq_id === selected);
+  if (!current) return;
+  const priority = current.manual_priority === b.dataset.p ? null : b.dataset.p;  // click again to clear
+  try {
+    await post(`/api/rfqs/${encodeURIComponent(selected)}/priority`, { priority });
+    await refresh();
+  } catch (err) {
+    $("status").textContent = "Flag not saved: " + err.message;
+  }
+}));
+
+refresh().catch(err => $("status").textContent = err.message);
+</script>
+</body>
+</html>

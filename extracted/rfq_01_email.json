@@ -1,0 +1,82 @@
+{
+  "customer_name": "Mesa Fabrication",
+  "contact_name": "Luis Ortega",
+  "contact_email": "lortega@mesafab.example",
+  "contact_phone": "(480) 555-0142",
+  "ship_to": "Tempe shop",
+  "due_date_as_written": "Friday",
+  "lines": [
+    {
+      "as_written": "20 ea 6204-2RS bearings",
+      "product_name": "bearings",
+      "description": "6204-2RS bearings",
+      "attributes": [
+        "6204-2RS"
+      ],
+      "quantity": 20,
+      "unit": "EA",
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": null,
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": "10 A42 v-belts",
+      "product_name": "v-belts",
+      "description": "A42 v-belts",
+      "attributes": [
+        "A42"
+      ],
+      "quantity": 10,
+      "unit": "EA",
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": null,
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": "RL159429 x 3",
+      "product_name": null,
+      "description": null,
+      "attributes": [],
+      "quantity": 3,
+      "unit": null,
+      "ridgeline_part_number_as_written": "RL159429",
+      "competitor_part_number": null,
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": "1/2-13 x 2\" grade 8 hex bolts, 2 boxes",
+      "product_name": "bolts",
+      "description": "1/2-13 x 2\" grade 8 hex bolts",
+      "attributes": [
+        "1/2-13",
+        "2\"",
+        "grade 8",
+        "hex"
+      ],
+      "quantity": 2,
+      "unit": "BX",
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": null,
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": "Same grease cartridges as last order, 2 cases",
+      "product_name": "grease cartridges",
+      "description": null,
+      "attributes": [],
+      "quantity": 2,
+      "unit": "CS",
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": null,
+      "flags": [
+        "needs_human_review"
+      ],
+      "note": "Reference to previous order; item details not provided in this RFQ."
+    }
+  ],
+  "non_item_rows": []
+}

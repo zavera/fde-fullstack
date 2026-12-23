@@ -1,0 +1,82 @@
+{
+  "rfq_id": "rfq_04_handwritten",
+  "customer_id": "C1004",
+  "customer_name": "Kowalski Machine",
+  "lines": [
+    {
+      "line": 1,
+      "as_written": "6205 2RS brgs x 30",
+      "quantity": 30,
+      "unit": "EA",
+      "ridgeline_part_number": "RL104165",
+      "match_method": "description",
+      "confidence": 0.95,
+      "needs_review": true,
+      "flags": [
+        "ocr_source"
+      ]
+    },
+    {
+      "line": 2,
+      "as_written": "A48 belts x 8",
+      "quantity": 8,
+      "unit": "EA",
+      "ridgeline_part_number": "RL134671",
+      "match_method": "description",
+      "confidence": 0.95,
+      "needs_review": true,
+      "flags": [
+        "ocr_source"
+      ]
+    },
+    {
+      "line": 3,
+      "as_written": "#40 chain 10ft x 2 bx",
+      "quantity": 2,
+      "unit": "BX",
+      "ridgeline_part_number": null,
+      "match_method": null,
+      "confidence": 0.31,
+      "needs_review": true,
+      "flags": [
+        "no_match",
+        "ocr_source"
+      ]
+    },
+    {
+      "line": 4,
+      "as_written": "3/8 push-in elbows x 50",
+      "quantity": 50,
+      "unit": "EA",
+      "ridgeline_part_number": "RL177128",
+      "match_method": "description",
+      "confidence": 0.68,
+      "needs_review": true,
+      "flags": [
+        "ocr_source"
+      ]
+    },
+    {
+      "line": 5,
+      "as_written": "grease - the usual",
+      "quantity": null,
+      "unit": null,
+      "ridgeline_part_number": null,
+      "match_method": null,
+      "confidence": 0.57,
+      "needs_review": true,
+      "flags": [
+        "ambiguous_match",
+        "missing_quantity",
+        "needs_human_review",
+        "ocr_source",
+        "order_history_suggestion"
+      ],
+      "note": "Quantity not specified; description refers to prior usage."
+    }
+  ],
+  "non_item_rows": [
+    "Ridgeline - pls quote",
+    "thx! need by Thurs"
+  ]
+}

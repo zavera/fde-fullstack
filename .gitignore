@@ -6,3 +6,4 @@ __pycache__/
 .DS_Store
 ridgeline-quote-desk.zip
 check_report.json
+app_data/

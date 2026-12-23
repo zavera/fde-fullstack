@@ -1,0 +1,11 @@
+{
+  "_note": "STUB business values. Change here; restart the app. Real values come from Ridgeline.",
+  "discount_by_tier": {"contract": 0.02, "standard": 0.0},
+  "review_threshold": 0.8,
+  "max_candidates": 5,
+  "min_match_score": 0.55,
+  "min_match_margin": 0.08,
+  "ocr_min_confidence": 80,
+  "cross_reference_stale_years": 2,
+  "dead_letter_alert_threshold": 10
+}

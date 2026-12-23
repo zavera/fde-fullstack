@@ -1,0 +1,14 @@
+Clearwater Bottling Co.
+2210 Industrial Pkwy, Springfield, MO 65803
+REQUEST FOR QUOTATION | RFQ #: CB-RFQ-2026-0418   Date: 10/06/2026   Reply by: 10/09/2026
+To: Ridgeline Industrial Supply. Part numbers below are from our current supplier (Apex Industrial).
+Equivalent items acceptable; please note any substitutions.
+Line | Supplier Part # | Description | Qty | UOM
+1 | APX-BB-6206ZZ | Ball bearing 6206 ZZ shielded | 12 | EA
+2 | APX-VB-B55 | V-belt B55 | 4 | EA
+3 | APX-HF-JIC08-90 | JIC -08 x 1/2 NPT 90 elbow | 25 | EA
+4 | APX-FL-HE10 | Hyd. return element 10 micron cellulose | 6 | EA
+5 | APX-GL-A4-L | Cut resistant glove A4, Large | 12 | PR
+6 | APX-BV-SS100 | 1" ball valve, 316 SS, full port | 3 | EA
+Ship to: Plant 1 receiving dock. Terms per contract. Buyer: Karen Ellis,
+kellis@clearwaterbottling.example

@@ -1,0 +1,104 @@
+{
+  "customer_name": "Clearwater Bottling Co.",
+  "contact_name": "Karen Ellis",
+  "contact_email": "kellis@clearwaterbottling.example",
+  "contact_phone": null,
+  "ship_to": "Plant 1 receiving dock.",
+  "due_date_as_written": "10/09/2026",
+  "lines": [
+    {
+      "as_written": "1 | APX-BB-6206ZZ | Ball bearing 6206 ZZ shielded | 12 | EA",
+      "product_name": "ball bearing",
+      "description": "Ball bearing 6206 ZZ shielded",
+      "attributes": [
+        "6206",
+        "ZZ"
+      ],
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": "APX-BB-6206ZZ",
+      "quantity": 12,
+      "unit": "EA",
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": "2 | APX-VB-B55 | V-belt B55 | 4 | EA",
+      "product_name": "V-belt",
+      "description": "V-belt B55",
+      "attributes": [
+        "B55"
+      ],
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": "APX-VB-B55",
+      "quantity": 4,
+      "unit": "EA",
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": "3 | APX-HF-JIC08-90 | JIC -08 x 1/2 NPT 90 elbow | 25 | EA",
+      "product_name": "elbow",
+      "description": "JIC -08 x 1/2 NPT 90 elbow",
+      "attributes": [
+        "-08",
+        "1/2 NPT",
+        "90"
+      ],
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": "APX-HF-JIC08-90",
+      "quantity": 25,
+      "unit": "EA",
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": "4 | APX-FL-HE10 | Hyd. return element 10 micron cellulose | 6 | EA",
+      "product_name": "hydraulic return element",
+      "description": "Hyd. return element 10 micron cellulose",
+      "attributes": [
+        "10 micron",
+        "cellulose"
+      ],
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": "APX-FL-HE10",
+      "quantity": 6,
+      "unit": "EA",
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": "5 | APX-GL-A4-L | Cut resistant glove A4, Large | 12 | PR",
+      "product_name": "glove",
+      "description": "Cut resistant glove A4, Large",
+      "attributes": [
+        "A4",
+        "Large"
+      ],
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": "APX-GL-A4-L",
+      "quantity": 12,
+      "unit": "PR",
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": "6 | APX-BV-SS100 | 1\" ball valve, 316 SS, full port | 3 | EA",
+      "product_name": "ball valve",
+      "description": "1\" ball valve, 316 SS, full port",
+      "attributes": [
+        "1\"",
+        "316 SS",
+        "full port"
+      ],
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": "APX-BV-SS100",
+      "quantity": 3,
+      "unit": "EA",
+      "flags": [],
+      "note": null
+    }
+  ],
+  "non_item_rows": [
+    "Terms per contract."
+  ]
+}

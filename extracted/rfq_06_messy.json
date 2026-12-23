@@ -1,0 +1,105 @@
+{
+  "customer_name": "Granite Peak Mining",
+  "contact_name": "dispatch",
+  "contact_email": "dispatch@granitepeakmining.example",
+  "contact_phone": null,
+  "ship_to": null,
+  "due_date_as_written": null,
+  "lines": [
+    {
+      "as_written": "bolts 3/8 x 1 1/2 gr5 - 300 (we usually get boxes)",
+      "product_name": "bolts",
+      "description": "3/8 x 1 1/2 gr5",
+      "attributes": [
+        "3/8",
+        "1 1/2",
+        "gr5"
+      ],
+      "quantity": 300,
+      "unit": null,
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": null,
+      "flags": [
+        "needs_human_review"
+      ],
+      "note": "Unit ambiguous \u2013 requester mentions usually boxes"
+    },
+    {
+      "as_written": "nitrile gloves L - a few boxes",
+      "product_name": "nitrile gloves",
+      "description": "L",
+      "attributes": [
+        "L"
+      ],
+      "quantity": null,
+      "unit": "BX",
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": null,
+      "flags": [
+        "needs_human_review"
+      ],
+      "note": "Quantity described as \"a few\""
+    },
+    {
+      "as_written": "NF-778812 x 4 (whatever you have thats equivalent)",
+      "product_name": "NF-778812",
+      "description": null,
+      "attributes": [],
+      "quantity": 4,
+      "unit": null,
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": "NF-778812",
+      "flags": [
+        "needs_human_review"
+      ],
+      "note": "Requester asks for equivalent part"
+    },
+    {
+      "as_written": "6205 bearings sealed qty 24",
+      "product_name": "bearings",
+      "description": "6205 sealed",
+      "attributes": [
+        "6205",
+        "sealed"
+      ],
+      "quantity": 24,
+      "unit": "EA",
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": null,
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": "forklift tires 18x7-8 x4",
+      "product_name": "forklift tires",
+      "description": "18x7-8",
+      "attributes": [
+        "18x7-8"
+      ],
+      "quantity": 4,
+      "unit": null,
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": null,
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": "o-rings 214 buna",
+      "product_name": "o-rings",
+      "description": "214 buna",
+      "attributes": [
+        "214",
+        "buna"
+      ],
+      "quantity": null,
+      "unit": null,
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": null,
+      "flags": [],
+      "note": null
+    }
+  ],
+  "non_item_rows": [
+    "sent from my phone"
+  ]
+}

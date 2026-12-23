@@ -1,0 +1,12 @@
+Tri-County Water District - Request for Quotation
+Bid # TCWD-26-117    Responses due 10/20/2026    Contact: R. Haines, (217) 555-0190
+Item # | Desc. | Qty | UOM | Notes
+NF-220418 | 3/4 brass ball valve FP | 15 | EA
+NF-220420 | 1" brass ball valve FP | 10 | EA
+ | same as above but 1/2" | 10 | EA | same spec as line 2
+NF-118203 | 2" flange gasket 150# | 40 | EA
+NF-118204 | 3" flange gasket 150# | 40 | EA | 1/16 thk
+NF-310077 | AW46 hyd oil 5 gal | 6 | PAIL
+NF-505512 | 20x20x2 pleated filter MERV 8 | 4 | CS | cs of 12
+NF-999120 | Chlorine residual test kit | 2 | EA | if available
+ | Deliver to Plant 2, 4100 County Rd 9. Dock closes 2pm.

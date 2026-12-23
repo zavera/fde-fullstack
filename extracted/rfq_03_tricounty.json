@@ -1,0 +1,136 @@
+{
+  "customer_name": "Tri-County Water District",
+  "contact_name": "R. Haines",
+  "contact_email": null,
+  "contact_phone": "(217) 555-0190",
+  "ship_to": "Plant 2, 4100 County Rd 9. Dock closes 2pm.",
+  "due_date_as_written": "Responses due 10/20/2026",
+  "lines": [
+    {
+      "as_written": "NF-220418 | 3/4 brass ball valve FP | 15 | EA",
+      "product_name": "brass ball valve",
+      "description": "3/4 brass ball valve FP",
+      "attributes": [
+        "size 3/4",
+        "material brass",
+        "type FP"
+      ],
+      "quantity": 15,
+      "unit": "EA",
+      "ridgeline_part_number_as_written": "NF-220418",
+      "competitor_part_number": null,
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": "NF-220420 | 1\" brass ball valve FP | 10 | EA",
+      "product_name": "brass ball valve",
+      "description": "1\" brass ball valve FP",
+      "attributes": [
+        "size 1\"",
+        "material brass",
+        "type FP"
+      ],
+      "quantity": 10,
+      "unit": "EA",
+      "ridgeline_part_number_as_written": "NF-220420",
+      "competitor_part_number": null,
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": " | same as above but 1/2\" | 10 | EA | same spec as line 2",
+      "product_name": "brass ball valve",
+      "description": "1/2 brass ball valve FP",
+      "attributes": [
+        "size 1/2\"",
+        "material brass",
+        "type FP"
+      ],
+      "quantity": 10,
+      "unit": "EA",
+      "ridgeline_part_number_as_written": null,
+      "competitor_part_number": null,
+      "flags": [
+        "resolved_reference"
+      ],
+      "note": "same spec as line 2"
+    },
+    {
+      "as_written": "NF-118203 | 2\" flange gasket 150# | 40 | EA",
+      "product_name": "flange gasket",
+      "description": "2\" flange gasket 150#",
+      "attributes": [
+        "size 2\"",
+        "pressure 150#"
+      ],
+      "quantity": 40,
+      "unit": "EA",
+      "ridgeline_part_number_as_written": "NF-118203",
+      "competitor_part_number": null,
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": "NF-118204 | 3\" flange gasket 150# | 40 | EA | 1/16 thk",
+      "product_name": "flange gasket",
+      "description": "3\" flange gasket 150#",
+      "attributes": [
+        "size 3\"",
+        "pressure 150#",
+        "thickness 1/16"
+      ],
+      "quantity": 40,
+      "unit": "EA",
+      "ridgeline_part_number_as_written": "NF-118204",
+      "competitor_part_number": null,
+      "flags": [],
+      "note": "1/16 thk"
+    },
+    {
+      "as_written": "NF-310077 | AW46 hyd oil 5 gal | 6 | PAIL",
+      "product_name": "hyd oil",
+      "description": "AW46 hydraulic oil 5 gal",
+      "attributes": [
+        "type AW46",
+        "quantity 5 gal"
+      ],
+      "quantity": 6,
+      "unit": "PAIL",
+      "ridgeline_part_number_as_written": "NF-310077",
+      "competitor_part_number": null,
+      "flags": [],
+      "note": null
+    },
+    {
+      "as_written": "NF-505512 | 20x20x2 pleated filter MERV 8 | 4 | CS | cs of 12",
+      "product_name": "pleated filter",
+      "description": "20x20x2 pleated filter MERV 8",
+      "attributes": [
+        "dimensions 20x20x2",
+        "MERV 8"
+      ],
+      "quantity": 4,
+      "unit": "CS",
+      "ridgeline_part_number_as_written": "NF-505512",
+      "competitor_part_number": null,
+      "flags": [],
+      "note": "cs of 12"
+    },
+    {
+      "as_written": "NF-999120 | Chlorine residual test kit | 2 | EA | if available",
+      "product_name": "chlorine residual test kit",
+      "description": "Chlorine residual test kit",
+      "attributes": [],
+      "quantity": 2,
+      "unit": "EA",
+      "ridgeline_part_number_as_written": "NF-999120",
+      "competitor_part_number": null,
+      "flags": [],
+      "note": "if available"
+    }
+  ],
+  "non_item_rows": [
+    "Deliver to Plant 2, 4100 County Rd 9. Dock closes 2pm."
+  ]
+}
